@@ -93,12 +93,12 @@ public class TrainingPlanService {
 
                     WeeklyPlanResponseDTO dto = new WeeklyPlanResponseDTO();
                     dto.setUuid(plan.getUuid());
-                    dto.setTrainingPlanName(plan.getName());
+                    dto.setName(plan.getName());
                     dto.setDaysOfWeek(daysOfWeekForScheduleResponse);
 
                     List<ExerciseDetailDTO> exerciseDetails = plan.getTrainingPlanExercises().stream().map(tpe -> {
                         ExerciseDetailDTO exDto = new ExerciseDetailDTO();
-                        exDto.setExerciseName(tpe.getExerciseName());
+                        exDto.setName(tpe.getExerciseName());
                         exDto.setSets(tpe.getSets().stream().map(set -> {
                             ExerciseSetDTO setDto = new ExerciseSetDTO();
                             setDto.setWeight(set.getWeight());

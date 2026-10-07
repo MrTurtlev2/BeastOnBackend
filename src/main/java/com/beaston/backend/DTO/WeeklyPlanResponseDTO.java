@@ -7,7 +7,7 @@ import java.util.List;
 @Data
 public class WeeklyPlanResponseDTO {
     private String uuid;
-    private String trainingPlanName;
+    private String name;
     private List<Integer> daysOfWeek;
     private List<ExerciseDetailDTO> exercises;
 }

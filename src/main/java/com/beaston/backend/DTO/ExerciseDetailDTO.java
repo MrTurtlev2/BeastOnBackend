@@ -6,6 +6,6 @@ import java.util.List;
 
 @Data
 public class ExerciseDetailDTO {
-    private String exerciseName;
+    private String name;
     private List<ExerciseSetDTO> sets;
 }
