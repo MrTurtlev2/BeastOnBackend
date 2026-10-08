@@ -15,6 +15,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import java.util.stream.Collectors;
 
 @Service
@@ -125,7 +126,6 @@ public class TrainingPlanService {
     }
 
     public void assignPlanToDay(Long customerId, AssignPlanToDayDTO dto) {
-
         List<TrainingPlan> userPlans =
                 trainingPlanRepository.findByCustomerId(customerId);
 
@@ -149,6 +149,31 @@ public class TrainingPlanService {
 
         trainingScheduleRepository.save(schedule);
     }
+
+
+    @Transactional
+    public void unassignPlanForDay(Long customerId, AssignPlanToDayDTO dto) {
+        List<TrainingPlan> userPlans =
+                trainingPlanRepository.findByCustomerId(customerId);
+
+
+        TrainingPlan userPlan = userPlans.stream()
+                .filter(plan -> dto.getUuid().equals(plan.getUuid()))
+                .findFirst()
+                .orElseThrow(() -> new RuntimeException("Plan not found"));
+
+        List<TrainingSchedule> foundSchedules = trainingScheduleRepository.findByTrainingPlan(userPlan);
+
+
+        Optional<TrainingSchedule> foundSchedule = foundSchedules.stream()
+                .filter(schedule -> schedule.getDayOfWeek().equals(dto.getDay()))
+                .findFirst();
+
+        if (foundSchedule.isPresent()) {
+            trainingScheduleRepository.delete(foundSchedule.get());
+        }
+    }
+
 
     @Transactional
     public void updatePlan(Long customerId, String uuid, UpdateTrainingPlanDTO dto) {

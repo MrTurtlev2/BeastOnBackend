@@ -30,9 +30,15 @@ public class TrainingPlanController {
     @PostMapping("/assign-plan-to-day")
     public ResponseEntity<Void> assignPlanToDay(@RequestBody AssignPlanToDayDTO dto) {
         Long customerId = customerService.getAuthenticatedCustomerId();
-
         trainingPlanService.assignPlanToDay(customerId, dto);
+        return ResponseEntity.noContent().build();
+    }
 
+    @PostMapping("/unassign-plan-for-day")
+    public ResponseEntity<Void> unassignPlanForDay(@RequestBody AssignPlanToDayDTO dto) {
+        Long customerId = customerService.getAuthenticatedCustomerId();
+
+        trainingPlanService.unassignPlanForDay(customerId, dto);
         return ResponseEntity.noContent().build();
     }
 
