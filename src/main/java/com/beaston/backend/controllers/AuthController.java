@@ -261,8 +261,8 @@ public class AuthController {
 
         } catch (Exception ex) {
             ApiErrorResponseDto response = new ApiErrorResponseDto(
-                    ex.toString(),
-//                    "Błąd serwera przy logowaniu",
+//                    ex.toString(),
+                    "Błąd serwera przy logowaniu",
                     ErrorTypeEnum.SERVER_ERROR,
                     HttpStatus.INTERNAL_SERVER_ERROR.value()
             );
