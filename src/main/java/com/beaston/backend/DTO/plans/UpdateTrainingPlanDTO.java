@@ -2,6 +2,7 @@ package com.beaston.backend.DTO.plans;
 
 import lombok.Getter;
 import lombok.Setter;
+import com.beaston.backend.DTO.ExerciseDTO;
 
 import java.util.List;
 
@@ -16,5 +17,5 @@ public class UpdateTrainingPlanDTO {
 
     private List<Integer> daysOfWeek;
 
-    private List<ExerciseDetailDTO> exercises;
+    private List<ExerciseDTO> exercises;
 }

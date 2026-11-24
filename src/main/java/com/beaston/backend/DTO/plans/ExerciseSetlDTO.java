@@ -5,7 +5,7 @@ import lombok.Setter;
 
 @Getter
 @Setter
-public class ExerciseDetailDTO {
+public class ExerciseSetlDTO {
     private Long exerciseId;
     private String exerciseName;
     private int weight;

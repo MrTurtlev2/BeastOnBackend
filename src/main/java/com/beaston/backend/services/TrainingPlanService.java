@@ -195,6 +195,28 @@ public class TrainingPlanService {
         userPlan.setName(dto.getName());
         userPlan.setLastModified(dto.getLastModified());
         userPlan.getTrainingSchedules().clear();
+        userPlan.getTrainingPlanExercises().clear();
+
+        for (ExerciseDTO exerciseDto : dto.getExercises()) {
+            TrainingPlanExercise exercise = new TrainingPlanExercise();
+            exercise.setExerciseName(exerciseDto.getName());
+            exercise.setTrainingPlan(userPlan);
+            exercise.setOrderIndex(exerciseDto.getOrderIndex());
+
+            if (exerciseDto.getSets() != null) {
+                for (ExerciseSetDTO exerciseSet : exerciseDto.getSets()) {
+                    ExerciseSet newSet = new ExerciseSet();
+                    newSet.setRepetitions(exerciseSet.getRepetitions());
+                    newSet.setSetNumber(exerciseSet.getSetNumber());
+                    newSet.setWeight(exerciseSet.getWeight());
+
+                    newSet.setTrainingPlanExercise(exercise);
+                    exercise.getSets().add(newSet);
+                }
+            }
+
+            userPlan.getTrainingPlanExercises().add(exercise);
+        }
 
         for (Integer day : dto.getDaysOfWeek()) {
             TrainingSchedule schedule = new TrainingSchedule();
