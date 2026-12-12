@@ -58,6 +58,7 @@ public class CustomerController {
         Long customerId = customerService.getAuthenticatedCustomerId();
 
         customerService.removeUserAccount(customerId);
+        return ResponseEntity.noContent().build();
     }
 
 
